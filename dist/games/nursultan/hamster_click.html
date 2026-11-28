@@ -20,7 +20,14 @@ h1{text-align:center;font-size:27px;margin:24px 0 4px}.sub{text-align:center;col
 .tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:18px 0 10px}.tab{border:1px solid #514461;background:#29233d;color:#eee;border-radius:13px;padding:11px 5px;font-weight:750;cursor:pointer}.tab.active{background:#ff914d;color:#24162a;border-color:#ffb36c}
 .panel{background:var(--panel);border:1px solid #4b405d;border-radius:18px;padding:14px;margin-top:10px}.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.row strong{display:block}.muted{color:var(--muted);font-size:12px;margin-top:3px}
 .buy,.claim{border:0;border-radius:11px;background:var(--gold);color:#382642;font-weight:900;padding:10px 13px;cursor:pointer;white-space:nowrap}.buy:disabled,.claim:disabled{opacity:.4;cursor:not-allowed}
-.section{display:none}.section.active{display:block}.note{text-align:center;color:var(--muted);font-size:11px;margin:16px 4px 0;line-height:1.5}
+.section{display:none}.section.active{display:block}
+.animal-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:12px}
+.animal-card{background:#332b47;border:1px solid #5b4c70;border-radius:14px;padding:11px;text-align:center}
+.animal-card.selected{border:2px solid var(--gold);background:#45364e}
+.animal-emoji{font-size:34px}.animal-name{font-weight:800;margin:3px 0}
+.animal-card button{margin-top:7px;border:0;border-radius:9px;padding:8px 10px;background:var(--gold);color:#382642;font-weight:850}
+.animal-card button:disabled{opacity:.5}
+.note{text-align:center;color:var(--muted);font-size:11px;margin:16px 4px 0;line-height:1.5}
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:#fff;color:#271b35;padding:10px 16px;border-radius:99px;font-weight:800;opacity:0;transition:.2s;pointer-events:none}.toast.show{opacity:1;transform:translate(-50%,0)}
 </style>
 </head>
@@ -33,11 +40,23 @@ h1{text-align:center;font-size:27px;margin:24px 0 4px}.sub{text-align:center;col
  <div class="stats"><div>⚡ Энергия: <b id="energy">500/500</b><div class="energybar"><div class="energyfill" id="energyfill"></div></div></div><div style="text-align:right">За тап<br><b id="perTap">+1 🪙</b></div></div>
  <div class="tabs"><button class="tab active" data-tab="shop">🛒 Магазин</button><button class="tab" data-tab="tasks">🎯 Задания</button><button class="tab" data-tab="bonus">🎁 Бонус</button></div>
  <section class="section active" id="shop">
+   <div class="panel">
+    <strong>🐾 Выбери животное</strong>
+    <div class="muted">Покупай новых питомцев за монеты и нажимай на выбранного!</div>
+    <div id="animals" class="animal-grid"></div>
+   </div>
   <div class="panel row"><div><strong>🥕 Лисья тренировка</strong><div class="muted">+1 монета за нажатие · Цена: <span id="cost1">50</span></div></div><button class="buy" id="buy1">Купить</button></div>
   <div class="panel row"><div><strong>✨ Золотой хвост</strong><div class="muted">+5 монет за нажатие · Цена: <span id="cost2">250</span></div></div><button class="buy" id="buy2">Купить</button></div>
   <div class="panel row"><div><strong>⚡ Большой запас сил</strong><div class="muted">+100 к максимуму энергии · Цена: <span id="cost3">150</span></div></div><button class="buy" id="buy3">Купить</button></div>
  </section>
- <section class="section" id="tasks">
+ <section class="section" id="clothes">
+   <div class="panel">
+    <strong>👕 Гардероб питомца</strong>
+    <div class="muted">Покупай аксессуары и надевай их на своего питомца!</div>
+    <div id="clothing" class="animal-grid"></div>
+   </div>
+  </section>
+  <section class="section" id="tasks">
   <div class="panel row"><div><strong>🦊 Первые шаги</strong><div class="muted">Сделай 25 нажатий · Награда: 30 монет</div><div class="muted" id="progress">0/25</div></div><button class="claim" id="taskClaim" disabled>Забрать</button></div>
  </section>
  <section class="section" id="bonus">
@@ -47,10 +66,105 @@ h1{text-align:center;font-size:27px;margin:24px 0 4px}.sub{text-align:center;col
 </main><div class="toast" id="toast"></div>
 <script>
 const $=id=>document.getElementById(id);
-const defaults={coins:0,energy:500,maxEnergy:500,perTap:1,taps:0,up1:0,up2:0,up3:0,taskDone:false,lastBonus:""};
-let s={...defaults};try{const old=JSON.parse(localStorage.getItem("hamsterClickFox"));if(old)s={...s,...old}}catch(e){}
+const animals=[
+ {id:"fox",name:"Лиса",emoji:"🦊",cost:0},
+ {id:"snake",name:"Змея",emoji:"🐍",cost:100},
+ {id:"panda",name:"Панда",emoji:"🐼",cost:250},
+ {id:"hamster",name:"Хомяк",emoji:"🐹",cost:400},
+ {id:"cat",name:"Кошка",emoji:"🐱",cost:600},
+ {id:"dog",name:"Собака",emoji:"🐶",cost:800}
+ ];
+const clothes=[
+ {id:"cap",name:"Кепка",emoji:"🧢",cost:100},
+ {id:"glasses",name:"Очки",emoji:"🕶️",cost:180},
+ {id:"crown",name:"Корона",emoji:"👑",cost:350},
+ {id:"bow",name:"Бантик",emoji:"🎀",cost:250},
+ {id:"scarf",name:"Шарф",emoji:"🧣",cost:300},
+ {id:"halo",name:"Нимб",emoji:"😇",cost:500}
+];
+const defaults={coins:0,energy:500,maxEnergy:500,perTap:1,taps:0,up1:0,up2:0,up3:0,taskDone:false,lastBonus:"",ownedAnimals:["fox"],activeAnimal:"fox",ownedClothes:[],activeClothes:"",soundOn:true,effectsOn:true,theme:"purple"};
+let s={...defaults};try{const old=JSON.parse(localStorage.getItem("hamsterClickFox"));if(old)s={...s,...old};s.ownedAnimals=s.ownedAnimals||["fox"];s.activeAnimal=s.activeAnimal||"fox";s.ownedClothes=s.ownedClothes||[];s.activeClothes=s.activeClothes||"";if(typeof s.soundOn!=="boolean")s.soundOn=true;if(typeof s.effectsOn!=="boolean")s.effectsOn=true;s.theme=s.theme||"purple"}catch(e){}
 function save(){localStorage.setItem("hamsterClickFox",JSON.stringify(s))}
+function applyTheme(){
+ const themes={
+  purple:["#171326","#25203a","#ffd166","#ff914d"],
+  blue:["#101b2d","#1d3048","#8bd3ff","#4d9de0"],
+  green:["#10251f","#1d3b30","#b8f28b","#55bd83"]
+ };
+ const v=themes[s.theme]||themes.purple;
+ document.documentElement.style.setProperty("--bg",v[0]);
+ document.documentElement.style.setProperty("--panel",v[1]);
+ document.documentElement.style.setProperty("--gold",v[2]);
+ document.documentElement.style.setProperty("--orange",v[3]);
+ document.body.style.background=`radial-gradient(circle at 50% 5%,${s.theme==="blue"?"#315477":s.theme==="green"?"#315c45":"#493052"} 0,#211a35 42%,var(--bg) 78%)`;
+}
+function playTapSound(){
+ if(!s.soundOn)return;
+ try{
+  const AudioCtx=window.AudioContext||window.webkitAudioContext;
+  if(!AudioCtx)return;
+  const ac=new AudioCtx(),osc=ac.createOscillator(),gain=ac.createGain();
+  osc.type="sine";osc.frequency.value=620;
+  gain.gain.setValueAtTime(.06,ac.currentTime);
+  gain.gain.exponentialRampToValueAtTime(.001,ac.currentTime+.09);
+  osc.connect(gain);gain.connect(ac.destination);osc.start();osc.stop(ac.currentTime+.09);
+  osc.onended=()=>ac.close();
+ }catch(e){}
+}
+function renderSettings(){
+ $("soundToggle").textContent=s.soundOn?"Включены":"Выключены";
+ $("effectToggle").textContent=s.effectsOn?"Включён":"Выключен";
+ document.querySelectorAll(".themeChoice").forEach(b=>{b.style.outline=b.dataset.theme===s.theme?"2px solid white":"none";});
+}
 function toast(t){$("toast").textContent=t;$("toast").classList.add("show");setTimeout(()=>$("toast").classList.remove("show"),1400)}
+function renderAnimals(){
+ const area=$("animals");
+ area.innerHTML="";
+ animals.forEach(a=>{
+  const owned=s.ownedAnimals.includes(a.id);
+  const selected=s.activeAnimal===a.id;
+  const card=document.createElement("div");
+  card.className="animal-card"+(selected?" selected":"");
+  const emoji=document.createElement("div");emoji.className="animal-emoji";emoji.textContent=a.emoji;
+  const name=document.createElement("div");name.className="animal-name";name.textContent=a.name;
+  const btn=document.createElement("button");
+  btn.textContent=selected?"Выбрано":owned?"Выбрать":("Купить · "+a.cost+" 🪙");
+  btn.disabled=selected||(!owned&&s.coins<a.cost);
+  btn.onclick=()=>{
+   if(!owned){if(s.coins<a.cost)return;s.coins-=a.cost;s.ownedAnimals.push(a.id);}
+   s.activeAnimal=a.id;save();render();toast("Питомец выбран!");
+  };
+  card.append(emoji,name,btn);area.append(card);
+ });
+ $("tap").textContent=(animals.find(a=>a.id===s.activeAnimal)||animals[0]).emoji;
+ $("tap").setAttribute("aria-label","Нажми на питомца");
+}
+function renderClothes(){
+ const area=$("clothing");
+ if(!area)return;
+ area.innerHTML="";
+ clothes.forEach(c=>{
+  const owned=s.ownedClothes.includes(c.id);
+  const selected=s.activeClothes===c.id;
+  const card=document.createElement("div");
+  card.className="animal-card"+(selected?" selected":"");
+  const emoji=document.createElement("div");emoji.className="animal-emoji";emoji.textContent=c.emoji;
+  const name=document.createElement("div");name.className="animal-name";name.textContent=c.name;
+  const btn=document.createElement("button");
+  btn.textContent=selected?"Надето":owned?"Надеть":"Купить · "+c.cost+" 🪙";
+  btn.disabled=selected||(!owned&&s.coins<c.cost);
+  btn.onclick=()=>{
+   if(!owned){if(s.coins<c.cost)return;s.coins-=c.cost;s.ownedClothes.push(c.id);}
+   s.activeClothes=c.id;save();render();toast("Аксессуар надет!");
+  };
+  card.append(emoji,name,btn);area.append(card);
+ });
+ const remove=document.createElement("button");
+ remove.textContent="Снять аксессуар";
+ remove.style.gridColumn="1 / -1";
+ remove.onclick=()=>{s.activeClothes="";save();render();toast("Аксессуар снят")};
+ area.append(remove);
+}
 function render(){
  $("coins").textContent=Math.floor(s.coins).toLocaleString("ru-RU")+" 🪙";
  $("energy").textContent=Math.floor(s.energy)+"/"+s.maxEnergy;
@@ -64,9 +178,10 @@ function render(){
  $("progress").textContent=Math.min(s.taps,25)+"/25";
  $("taskClaim").disabled=s.taps<25||s.taskDone;
  $("taskClaim").textContent=s.taskDone?"Получено":"Забрать";
+  renderAnimals();
  const today=new Date().toDateString();$("daily").disabled=s.lastBonus===today;$("daily").textContent=s.lastBonus===today?"Уже получено":"Получить 100";
 }
-$("tap").addEventListener("click",()=>{if(s.energy<1){toast("Энергия закончилась! Подожди немного.");return}s.coins+=s.perTap;s.energy-=1;s.taps++;save();render()});
+$("tap").addEventListener("click",()=>{if(s.energy<1){toast("Энергия закончилась! Подожди немного.");return}s.coins+=s.perTap;s.energy-=1;s.taps++;playTapSound();if(s.effectsOn){$("tap").style.transform="scale(.9)";setTimeout(()=>$("tap").style.transform="",90)}save();render()});
 function buy(cost,fn){if(s.coins<cost)return;s.coins-=cost;fn();save();render();toast("Улучшение куплено!")}
 $("buy1").onclick=()=>buy(10+s.up1*20,()=>{s.up1++;s.perTap++});
 $("buy2").onclick=()=>buy(150+s.up2*100,()=>{s.up2++;s.perTap+=5});
@@ -74,6 +189,16 @@ $("buy3").onclick=()=>buy(30+s.up3*50,()=>{s.up3++;s.maxEnergy+=100;s.energy+=10
 $("taskClaim").onclick=()=>{if(s.taps>=25&&!s.taskDone){s.coins+=30;s.taskDone=true;save();render();toast("+30 монет!")}};
 $("daily").onclick=()=>{const today=new Date().toDateString();if(s.lastBonus!==today){s.coins+=100;s.lastBonus=today;save();render();toast("Ежедневный подарок: +100!")}};
 document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll(".section").forEach(x=>x.classList.toggle("active",x.id===b.dataset.tab))});
+$("soundToggle").onclick=()=>{s.soundOn=!s.soundOn;save();renderSettings();toast(s.soundOn?"Звук включён":"Звук выключен")};
+$("effectToggle").onclick=()=>{s.effectsOn=!s.effectsOn;save();renderSettings();toast(s.effectsOn?"Эффект включён":"Эффект выключен")};
+document.querySelectorAll(".themeChoice").forEach(b=>b.onclick=()=>{s.theme=b.dataset.theme;save();renderSettings();applyTheme();toast("Тема изменена!")});
+$("resetProgress").onclick=()=>{
+ if(confirm("Точно сбросить весь прогресс? Это нельзя отменить.")){
+  localStorage.removeItem("hamsterClickFox");
+  s={...defaults,ownedAnimals:["fox"],ownedClothes:[]};
+  save();render();toast("Прогресс сброшен");
+ }
+};
 setInterval(()=>{if(s.energy<s.maxEnergy){s.energy=Math.min(s.maxEnergy,s.energy+1);save();render()}},1000);
 render();
 </script>
