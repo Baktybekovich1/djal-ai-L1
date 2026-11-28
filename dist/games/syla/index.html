@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Block World</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+    background: skyblue;
+}
+
+/* Небо */
+.game {
+    height: 100vh;
+    background: linear-gradient(skyblue, #d5f4ff);
+    position: relative;
+}
+
+/* Инструкция */
+.info {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    background: #222;
+    color: white;
+    padding: 20px;
+    border-radius: 15px;
+    z-index: 10;
+}
+
+.info h2 {
+    margin-top: 0;
+    color: #ffe44d;
+}
+
+.info p {
+    margin: 8px 0;
+}
+
+/* Земля */
+.ground {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 150px;
+    background: #45b94e;
+    border-top: 10px solid #31983a;
+}
+
+/* Платформы */
+.platform {
+    position: absolute;
+    width: 150px;
+    height: 30px;
+    background: orange;
+    border-bottom: 10px solid #b66a00;
+    border-radius: 5px;
+}
+
+.p1 {
+    bottom: 200px;
+    left: 25%;
+}
+
+.p2 {
+    bottom: 300px;
+    left: 50%;
+    background: purple;
+    border-color: #5b197a;
+}
+
+.p3 {
+    bottom: 400px;
+    left: 75%;
+    background: red;
+    border-color: darkred;
+}
+
+/* Персонаж */
+.player {
+    position: absolute;
+    bottom: 150px;
+    left: 100px;
+    width: 50px;
+    height: 100px;
+    transition: left 0.3s, bottom 0.3s;
+}
+
+/* Голова */
+.head {
+    width: 45px;
+    height: 45px;
+    background: #ffcc99;
+    margin: auto;
+    border-radius: 5px;
+}
+
+/* Тело */
+.body {
+    width: 50px;
+    height: 35px;
+    background: blue;
+}
+
+/* Ноги */
+.legs {
+    display: flex;
+    justify-content: space-between;
+}
+
+.leg {
+    width: 20px;
+    height: 20px;
+    background: black;
+}
+
+/* Управление */
+.controls {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 10px;
+    z-index: 10;
+}
+
+button {
+    padding: 15px 20px;
+    font-size: 18px;
+    border: none;
+    border-radius: 10px;
+    background: #333;
+    color: white;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #555;
+}
+
+/* Прыжок */
+#jump:checked ~ .game .player {
+    animation: jump 0.6s ease;
+}
+
+@keyframes jump {
+    0%   { bottom: 150px; }
+    50%  { bottom: 350px; }
+    100% { bottom: 150px; }
+}
+
+/* Скрываем чекбокс */
+#jump {
+    display: none;
+}
+
+/* Декоративные облака */
+.cloud {
+    position: absolute;
+    width: 100px;
+    height: 40px;
+    background: white;
+    border-radius: 50px;
+    top: 100px;
+    left: 70%;
+    box-shadow: 30px -20px white, 60px 0 white;
+}
+</style>
+</head>
+
+<body>
+
+<input type="checkbox" id="jump">
+
+<div class="game">
+
+    <div class="info">
+        <h2>🎮 BLOCK WORLD</h2>
+        <p>⚠️ Внимание! Управление:</p>
+        <p>⬅️ Влево — кнопка</p>
+        <p>➡️ Вправо — кнопка</p>
+        <p>⬆️ Прыжок — кнопка</p>
+        <p>Прыгай по платформам!</p>
+    </div>
+
+    <div class="cloud"></div>
+
+    <div class="ground"></div>
+
+    <div class="platform p1"></div>
+    <div class="platform p2"></div>
+    <div class="platform p3"></div>
+
+    <div class="player">
+        <div class="head"></div>
+        <div class="body"></div>
+        <div class="legs">
+            <div class="leg"></div>
+            <div class="leg"></div>
+        </div>
+    </div>
+
+    <div class="controls">
+        <button onclick="location.href='#'">◀</button>
+
+        <label for="jump">
+            <button onclick="document.getElementById('jump').checked = !document.getElementById('jump').checked">
+                🦘 ПРЫЖОК
+            </button>
+        </label>
+
+        <button>▶</button>
+    </div>
+
+</div>
+
+</body>
+</html>

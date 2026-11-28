@@ -1,0 +1,106 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SPACE SURVIVOR — Cyber Boss</title>
+    <link rel="stylesheet" href="./yster.css">
+</head>
+<body>
+
+    <div class="game-wrapper">
+
+        <header class="topbar">
+            <div class="logo">SPACE<span>SURVIVOR</span></div>
+            <div class="status">● SYSTEM ONLINE</div>
+        </header>
+
+        <main class="game-container">
+
+            <div class="game-heading">
+                <div>
+                    <p class="eyebrow">GALACTIC WARFARE / 2089</p>
+                    <h1>CYBER <span>DEFENDER</span></h1>
+                    <p class="subtitle">Защити галактику от космического босса.</p>
+                </div>
+                <div class="level-box">
+                    <span>MISSION</span>
+                    <strong id="mission">01</strong>
+                </div>
+            </div>
+
+            <section class="hud">
+                <div class="hud-item">
+                    <span>SCORE</span>
+                    <strong id="score">000000</strong>
+                </div>
+                <div class="hud-item">
+                    <span>LIVES</span>
+                    <strong id="lives">♥ ♥ ♥</strong>
+                </div>
+                <div class="hud-item">
+                    <span>BOSS</span>
+                    <strong id="boss-status">SEARCHING</strong>
+                </div>
+            </section>
+
+            <div class="canvas-wrap">
+                <canvas id="gameCanvas"></canvas>
+
+                <div class="overlay" id="startScreen">
+                    <div class="overlay-content">
+                        <div class="big-icon">🚀</div>
+                        <p class="eyebrow">MISSION 01 — BEGIN</p>
+                        <h2>READY TO <span>FIGHT?</span></h2>
+                        <p>Твоя задача — уничтожить космического босса.</p>
+                        <button id="startBtn">START MISSION <span>→</span></button>
+                        <small>PRESS START TO BEGIN</small>
+                    </div>
+                </div>
+
+                <div class="overlay hidden" id="endScreen">
+                    <div class="overlay-content">
+                        <div class="big-icon" id="endIcon">🏆</div>
+                        <p class="eyebrow" id="endEyebrow">MISSION COMPLETE</p>
+                        <h2 id="endTitle">VICTORY!</h2>
+                        <p id="endText">Босс уничтожен. Галактика спасена.</p>
+                        <div class="final-score">FINAL SCORE: <strong id="finalScore">0</strong></div>
+                        <button id="restartBtn">PLAY AGAIN <span>↻</span></button>
+                    </div>
+                </div>
+
+                <div class="pause-screen hidden" id="pauseScreen">
+                    <h2>PAUSED</h2>
+                    <p>Нажми P, чтобы продолжить</p>
+                </div>
+            </div>
+
+            <div class="boss-panel">
+                <div class="boss-info">
+                    <span>⚠ ENEMY DETECTED: TITAN-X</span>
+                    <span id="boss-percent">100%</span>
+                </div>
+                <div class="health-track">
+                    <div class="health-fill" id="bossHealth"></div>
+                </div>
+            </div>
+
+            <footer class="controls">
+                <div><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> <span>MOVE</span></div>
+                <div><kbd>SPACE</kbd> <span>SHOOT</span></div>
+                <div><kbd>P</kbd> <span>PAUSE</span></div>
+            </footer>
+
+        </main>
+
+        <footer class="bottom-footer">
+            <span>SPACE SURVIVOR © 2089</span>
+            <span>BUILT FOR THE FUTURE <span class="online-dot">●</span></span>
+        </footer>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

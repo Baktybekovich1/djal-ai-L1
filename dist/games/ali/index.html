@@ -1,0 +1,88 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEON RUN — Arcade</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<main class="game-shell">
+
+    <header>
+        <div>
+            <div class="eyebrow">ARCADE • SURVIVAL</div>
+            <h1>NEON RUN</h1>
+        </div>
+
+        <div class="stats">
+            <div class="stat">
+                <small>СЧЁТ</small>
+                <strong id="score">0000</strong>
+            </div>
+
+            <div class="stat">
+                <small>РЕКОРД</small>
+                <strong id="best">0000</strong>
+            </div>
+
+            <div class="stat">
+                <small>ЖИЗНИ</small>
+                <strong id="lives">♥♥♥</strong>
+            </div>
+        </div>
+    </header>
+
+    <section class="stage">
+
+        <canvas id="game"
+            width="600"
+            height="800">
+        </canvas>
+
+        <div class="overlay" id="overlay">
+            <div class="panel">
+
+                <h2 id="overlayTitle">NEON RUN</h2>
+
+                <p id="overlayText">
+                    Уклоняйся от красных метеоров,
+                    собирай голубые кристаллы
+                    и продержись как можно дольше.
+                </p>
+
+                <button id="startBtn">
+                    НАЧАТЬ ИГРУ
+                </button>
+
+                <div class="hint">
+                    ← → или A / D
+                    · На телефоне используй кнопки ниже
+                </div>
+
+            </div>
+        </div>
+
+    </section>
+
+    <div class="mobile-controls">
+        <button id="leftBtn">←</button>
+        <button id="rightBtn">→</button>
+    </div>
+
+    <div class="bottom">
+        <span>
+            <b>ЦЕЛЬ:</b>
+            выживи и набери максимум очков
+        </span>
+
+        <span>Кристалл = +50 очков</span>
+    </div>
+
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>

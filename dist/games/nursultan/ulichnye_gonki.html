@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Уличные гонки</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#10151d;color:#fff;font-family:Arial,sans-serif;overflow:hidden}
+#game{display:block;width:100vw;height:100vh;background:#202a2a;touch-action:none}
+.panel{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#07111ddd,#172330ee);padding:18px}
+.card{width:min(520px,100%);background:#182431;border:1px solid #3b5365;border-radius:20px;padding:22px;box-shadow:0 20px 60px #0009}
+h1{margin:0 0 8px;font-size:32px;color:#ffcc45}p{color:#c4d0d9;line-height:1.4}
+button{border:0;border-radius:12px;padding:13px 17px;font-weight:800;font-size:16px;background:#ffbf36;color:#17202a;margin:5px;cursor:pointer}
+button.secondary{background:#304454;color:#fff}button:disabled{opacity:.4}
+.row{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px}
+#hud{position:fixed;top:12px;left:12px;right:12px;display:none;justify-content:space-between;pointer-events:none;font-weight:bold;text-shadow:0 2px 5px #000}
+.pill{background:#101820cc;padding:9px 12px;border-radius:12px}
+#controls{position:fixed;bottom:18px;left:0;right:0;display:none;justify-content:space-between;padding:0 18px;pointer-events:none}
+.pad{display:flex;gap:10px;pointer-events:auto}.ctrl{width:68px;height:68px;border-radius:50%;font-size:25px;background:#ffffffcc;color:#111;touch-action:none}
+#toast{position:fixed;top:65px;left:50%;transform:translateX(-50%);background:#111d;padding:9px 14px;border-radius:12px;display:none}
+.small{font-size:13px;color:#9fb0bd}
+</style></head><body>
+<canvas id="game"></canvas>
+<div id="hud"><div class="pill">🏁 <span id="speed">0</span> км/ч</div><div class="pill">💰 <span id="coins">0</span></div><div class="pill">📍 <span id="dist">0</span> м</div></div>
+<div id="controls"><div class="pad"><button class="ctrl" data-key="ArrowLeft">◀</button><button class="ctrl" data-key="ArrowRight">▶</button></div><div class="pad"><button class="ctrl" data-key="ArrowDown">▼</button><button class="ctrl" data-key="ArrowUp">▲</button></div></div>
+<div id="toast"></div>
+<div class="panel" id="menu"><div class="card">
+<h1>🏎️ УЛИЧНЫЕ ГОНКИ</h1><p>Гоняй по ночному городу, объезжай машины, собирай монеты и улучшай свой автомобиль.</p>
+<div class="row"><button id="start">НАЧАТЬ ГОНКУ</button><button class="secondary" id="shop">ГАРАЖ / ТЮНИНГ</button></div>
+<p class="small">Управление: ← → поворот, ↑ газ, ↓ тормоз. На телефоне используй кнопки на экране.</p>
+</div></div>
+<div class="panel" id="garage" style="display:none"><div class="card">
+<h1>🔧 ГАРАЖ</h1><p id="carInfo">Твоя машина: купе • Уровень двигателя 1</p>
+<p>Баланс: 💰 <b id="garageCoins">0</b></p>
+<div class="row"><button id="engine">⚡ Улучшить двигатель — 100</button><button id="paint" class="secondary">🎨 Сменить цвет — 50</button></div>
+<div class="row"><button id="back">НАЗАД</button></div>
+<p class="small">Улучшение двигателя увеличивает максимальную скорость.</p>
+</div></div>
+<div class="panel" id="result" style="display:none"><div class="card">
+<h1>🏁 ЗАЕЗД ОКОНЧЕН</h1><p id="resultText">Ты проехал дистанцию!</p><div class="row"><button id="again">ЕЩЁ РАЗ</button><button class="secondary" id="home">В МЕНЮ</button></div>
+</div></div>
+<script>
+const c=document.getElementById('game'),ctx=c.getContext('2d');
+let W,H,roadW= Math.min(440,innerWidth*.78),playerX=0,speed=0,distance=0,coins=0,earned=0,engineLevel=1,carColor='#e94343',playing=false,keys={},traffic=[],pickups=[],last=0,spawn=0,roadOffset=0;
+const $=id=>document.getElementById(id);
+function resize(){W=c.width=innerWidth*devicePixelRatio;H=c.height=innerHeight*devicePixelRatio;ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);W=innerWidth;H=innerHeight;roadW=Math.min(440,W*.78)}
+addEventListener('resize',resize);resize();
+function panel(id,on){$(id).style.display=on?'flex':'none'}
+function showToast(t){$('toast').textContent=t;$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',1500)}
+function start(){panel('menu',false);panel('garage',false);panel('result',false);$('hud').style.display='flex';$('controls').style.display='flex';playing=true;speed=0;distance=0;earned=0;playerX=0;traffic=[];pickups=[];last=performance.now();requestAnimationFrame(loop)}
+function end(){playing=false;$('hud').style.display='none';$('controls').style.display='none';coins+=earned;$('resultText').textContent=`Дистанция: ${Math.floor(distance)} м. Награда: ${earned} монет. Всего монет: ${coins}.` ;panel('result',true)}
+function drawCar(x,y,color,scale=1){ctx.save();ctx.translate(x,y);ctx.scale(scale,scale);
+ctx.fillStyle='#0008';ctx.fillRect(-17,5,34,43);ctx.fillStyle=color;ctx.beginPath();ctx.roundRect(-15,-23,30,48,7);ctx.fill();
+ctx.fillStyle='#b9e7f7';ctx.beginPath();ctx.roundRect(-10,-15,20,13,4);ctx.fill();ctx.fillStyle='#8bb5c5';ctx.fillRect(-10,5,20,9);
+ctx.fillStyle='#fff4b0';ctx.fillRect(-12,-22,7,4);ctx.fillRect(5,-22,7,4);ctx.fillStyle='#222';ctx.fillRect(-18,-14,4,11);ctx.fillRect(14,-14,4,11);ctx.fillRect(-18,14,4,11);ctx.fillRect(14,14,4,11);ctx.restore()}
+function draw(){ctx.clearRect(0,0,W,H);ctx.fillStyle='#24382f';ctx.fillRect(0,0,W,H);
+let left=(W-roadW)/2;ctx.fillStyle='#30363d';ctx.fillRect(left,0,roadW,H);
+ctx.fillStyle='#e6e0ca';ctx.fillRect(left+8,0,4,H);ctx.fillRect(left+roadW-12,0,4,H);
+ctx.fillStyle='#d6d9d5';for(let y=-50+(roadOffset%70);y<H;y+=70){ctx.fillRect(W/2-3,y,6,38)}
+// city lights and trees
+for(let y=-30+(roadOffset%125);y<H;y+=125){ctx.fillStyle='#516d55';ctx.beginPath();ctx.arc(left-25,y+20,13,0,7);ctx.fill();ctx.fillStyle='#e8c66b';ctx.fillRect(left-52,y+45,9,15);ctx.fillRect(left+roadW+36,y+5,9,17)}
+traffic.forEach(t=>drawCar(left+roadW/2+t.x,yPos(t),t.color,.88));
+pickups.forEach(p=>{ctx.fillStyle='#ffd447';ctx.beginPath();ctx.arc(left+roadW/2+p.x,yPos(p),10,0,7);ctx.fill();ctx.fillStyle='#805400';ctx.font='bold 13px Arial';ctx.fillText('$',left+roadW/2+p.x-4,yPos(p)+5)});
+drawCar(W/2+playerX,H-115,carColor,1.05)}
+function yPos(o){return o.y}
+function loop(now){if(!playing)return;let dt=Math.min((now-last)/16.67,2);last=now;
+let max=5.5+(engineLevel-1)*.8;
+if(keys.ArrowUp||keys.w)speed=Math.min(max,speed+.09*dt);else speed=Math.max(2.0,speed-.025*dt);
+if(keys.ArrowDown)speed=Math.max(0,speed-.16*dt);
+if(keys.ArrowLeft)playerX-=4.5*dt;if(keys.ArrowRight)playerX+=4.5*dt;playerX=Math.max(-roadW*.39,Math.min(roadW*.39,playerX));
+distance+=speed*dt*.55;roadOffset+=speed*dt*2;
+spawn+=dt;if(spawn>Math.max(22,68-speed*5)){spawn=0;let lane=(Math.floor(Math.random()*3)-1)*roadW*.24;traffic.push({x:lane,y:-70,color:['#398bd8','#e8c34b','#a56be0','#eee'][Math.floor(Math.random()*4)]});if(Math.random()<.8)pickups.push({x:lane,y:-160})}
+traffic.forEach(t=>t.y+=speed*dt*2.3);pickups.forEach(p=>p.y+=speed*dt*2.3);
+traffic=traffic.filter(t=>t.y<H+80);pickups=pickups.filter(p=>p.y<H+30);
+let px=W/2+playerX;
+for(let t of traffic){if(t.y>H-155&&t.y<H-70&&Math.abs((W/2+t.x)-px)<28){end();return}}
+pickups=pickups.filter(p=>{if(p.y>H-150&&p.y<H-75&&Math.abs(W/2+p.x-px)<28){earned+=10;return false}return true});
+draw();$('speed').textContent=Math.floor(speed*28);$('coins').textContent=coins+earned;$('dist').textContent=Math.floor(distance);requestAnimationFrame(loop)}
+addEventListener('keydown',e=>{keys[e.key]=true;if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' '].includes(e.key))e.preventDefault()});
+addEventListener('keyup',e=>keys[e.key]=false);
+document.querySelectorAll('.ctrl').forEach(b=>{let k=b.dataset.key;b.addEventListener('pointerdown',e=>{e.preventDefault();keys[k]=true});['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,()=>keys[k]=false))});
+$('start').onclick=start;$('again').onclick=start;$('home').onclick=()=>{panel('result',false);panel('menu',true)};
+$('shop').onclick=()=>{panel('menu',false);$('garageCoins').textContent=coins;$('carInfo').textContent=`Твоя машина: купе • Уровень двигателя ${engineLevel}`;panel('garage',true)};
+$('back').onclick=()=>{panel('garage',false);panel('menu',true)};
+$('engine').onclick=()=>{let cost=engineLevel*100;if(coins>=cost){coins-=cost;engineLevel++;$('garageCoins').textContent=coins;$('carInfo').textContent=`Твоя машина: купе • Уровень двигателя ${engineLevel}`;$('engine').textContent=`⚡ Улучшить двигатель — ${engineLevel*100}`}else showToast('Не хватает монет!')};
+$('paint').onclick=()=>{if(coins>=50){coins-=50;carColor=['#e94343','#2788e8','#38c979','#e6b93d','#a56be0'][Math.floor(Math.random()*5)];$('garageCoins').textContent=coins;showToast('Цвет машины изменён!')}else showToast('Нужно 50 монет!')};
+draw();
+</script></body></html>

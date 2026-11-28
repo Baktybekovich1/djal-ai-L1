@@ -1,0 +1,45 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+    <title>Zombie Survival</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="game">
+        <div class="top-panel">
+            <div class="stat">❤️ HP: <span id="hp">100</span></div>
+            <div class="stat">💀 Kills: <span id="kills">0</span></div>
+            <div class="stat">⏱️ Time: <span id="time">0</span></div>
+        </div>
+
+        <canvas id="gameCanvas"></canvas>
+
+        <div id="gameOver" class="game-over">
+            <h1>YOU DIED</h1>
+            <p>Убито зомби: <span id="finalKills">0</span></p>
+            <p>Время: <span id="finalTime">0</span> сек.</p>
+            <button onclick="restartGame()">ИГРАТЬ СНОВА</button>
+        </div>
+
+        <div class="mobile-controls">
+            <div class="move-buttons">
+                <button data-key="up">▲</button>
+                <div>
+                    <button data-key="left">◀</button>
+                    <button data-key="down">▼</button>
+                    <button data-key="right">▶</button>
+                </div>
+            </div>
+            <button id="shootBtn" class="shoot">🔫</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Royal Cat Runner</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <div class="hud">
+            <div>ВРЕМЯ: <span id="time">0.0</span>с</div>
+            <div>РЕКОРД: <span id="best">0.0</span>с</div>
+        </div>
+        
+        <canvas id="gameCanvas"></canvas>
+
+        <div id="overlay" class="overlay">
+            <h1 id="title">КОТ-КОРОЛЬ</h1>
+            <p id="subtitle">Нажми ПРОБЕЛ или КОСНИСЬ ЭКРАНА</p>
+            <button id="startBtn">ИГРАТЬ</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

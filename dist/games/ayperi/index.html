@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PINK GLOW STUDIO — Реалистичный образ и фотозона (HTML + CSS)</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Светлый фон с облачками и розовым неоном -->
+  <div class="pink-sky" aria-hidden="true">
+    <div class="cloud-puff cloud-puff--1"></div>
+    <div class="cloud-puff cloud-puff--2"></div>
+    <div class="cloud-puff cloud-puff--3"></div>
+    <div class="cloud-puff cloud-puff--4"></div>
+  </div>
+
+  <div class="studio-app">
+
+    <!-- Приветствие -->
+    <input type="radio" name="screen" id="scr-welcome" class="state-input" checked>
+    <input type="radio" name="screen" id="scr-studio" class="state-input">
+
+    <section class="welcome-screen" aria-label="Приветствие">
+      <div class="welcome-cloud">
+        <span class="welcome-badge">PINK GLOW STUDIO • РАЗДЕЛЬНЫЙ ГАРДЕРОБ И МАКИЯЖ</span>
+        <h1>Привет! Добро пожаловать в <span class="neon-pink-text">Pink Glow</span></h1>
+        <p class="welcome-desc">
+          У тебя есть <span class="neon-rose-text">5 минут</span>, чтобы собрать реалистичный образ: отдельно майка, футболка или платье, отдельно штаны, макияж в стиле <span class="neon-pink-text">Латина</span> и другие образы, а затем — <span class="neon-rose-text">фотозона</span> на телефоне и ноутбуке без регистрации.
+        </p>
+        <label for="scr-studio" class="btn-neon-start">ВОЙТИ В СТУДИЮ ✨</label>
+      </div>
+    </section>
+
+    <!-- Основная студия -->
+    <main class="studio-main">
+
+      <header class="studio-header">
+        <div class="brand-box">
+          <span class="brand-logo">PINK GLOW</span>
+          <span class="brand-sub">Верх • Штаны/Платье • Макияж • Фото</span>
+        </div>
+
+        <div class="timer-pill" title="5-минутный таймер на чистом CSS">
+          <span>⏱ Таймер:</span>
+          <span class="timer-clock"></span>
+        </div>
+      </header>
+
+      <!-- 1. ВЕРХ: МАЙКИ И ФУТБОЛКИ (8 вариантов) -->
+      <input type="radio" name="topwear" id="top-none" class="state-input">
+      <input type="radio" name="topwear" id="top-tee-pink" class="state-input" checked>
+      <input type="radio" name="topwear" id="top-tee-white" class="state-input">
+      <input type="radio" name="topwear" id="top-tank-neon" class="state-input">
+      <input type="radio" name="topwear" id="top-tank-latina" class="state-input">
+      <input type="radio" name="topwear" id="top-tee-berry" class="state-input">
+      <input type="radio" name="topwear" id="top-tank-peach" class="state-input">
+      <input type="radio" name="topwear" id="top-tee-lilac" class="state-input">
+
+      <!-- 2. НИЗ: ШТАНЫ (7 вариантов) -->
+      <input type="radio" name="bottomwear" id="bot-none" class="state-input">
+      <input type="radio" name="bottomwear" id="bot-pants-pink" class="state-input" checked>
+      <input type="radio" name="bottomwear" id="bot-pants-denim" class="state-input">
+      <input type="radio" name="bottomwear" id="bot-pants-cream" class="state-input">
+      <input type="radio" name="bottomwear" id="bot-pants-choc" class="state-input">
+      <input type="radio" name="bottomwear" id="bot-pants-neon" class="state-input">
+      <input type="radio" name="bottomwear" id="bot-pants-black" class="state-input">
+
+      <!-- 3. ПЛАТЬЯ (6 вариантов — надеваются поверх/вместо верха и низа) -->
+      <input type="radio" name="dresswear" id="drs-off" class="state-input" checked>
+      <input type="radio" name="dresswear" id="drs-pink-silk" class="state-input">
+      <input type="radio" name="dresswear" id="drs-latina-gold" class="state-input">
+      <input type="radio" name="dresswear" id="drs-neon-rose" class="state-input">
+      <input type="radio" name="dresswear" id="drs-pearl-midi" class="state-input">
+      <input type="radio" name="dresswear" id="drs-berry-velvet" class="state-input">
+
+      <!-- 4. МАКИЯЖ: СТИЛИ (ЛАТИНА И ДРУГИЕ — 10 вариантов) -->
+      <input type="radio" name="makeupstyle" id="mk-latina-glow" class="state-input" checked>
+      <input type="radio" name="makeupstyle" id="mk-latina-bronzer" class="state-input">
+      <input type="radio" name="makeupstyle" id="mk-pink-neon" class="state-input">
+      <input type="radio" name="makeupstyle" id="mk-soft-nude" class="state-input">
+      <input type="radio" name="makeupstyle" id="mk-cherry-glam" class="state-input">
+      <input type="radio" name="makeupstyle" id="mk-peach-sun" class="state-input">
+      <input type="radio" name="makeupstyle" id="mk-rose-doll" class="state-input">
+      <input type="radio" name="makeupstyle" id="mk-velvet-berry" class="state-input">
+      <input type="radio" name="makeupstyle" id="mk-lilac-dew" class="state-input">
+      <input type="radio" name="makeupstyle" id="mk-crystal-pink" class="state-input">
+
+      <!-- 5. ПОМАДА (8 оттенков) -->
+      <input type="radio" name="lipshade" id="lip-latina-caramel" class="state-input" checked>
+      <input type="radio" name="lipshade" id="lip-neon-pink" class="state-input">
+      <input type="radio" name="lipshade" id="lip-berry-wine" class="state-input">
+      <input type="radio" name="lipshade" id="lip-soft-rose" class="state-input">
+      <input type="radio" name="lipshade" id="lip-peach-gloss" class="state-input">
+      <input type="radio" name="lipshade" id="lip-hot-magenta" class="state-input">
+      <input type="radio" name="lipshade" id="lip-cinnamon" class="state-input">
+      <input type="radio" name="lipshade" id="lip-nude-silk" class="state-input">
+
+      <!-- 6. ВОЛОСЫ (6 вариантов) -->
+      <input type="radio" name="hairstyle" id="hr-chestnut" class="state-input" checked>
+      <input type="radio" name="hairstyle" id="hr-latina-curls" class="state-input">
+      <input type="radio" name="hairstyle" id="hr-honey-blonde" class="state-input">
+      <input type="radio" name="hairstyle" id="hr-pink-glow" class="state-input">
+      <input type="radio" name="hairstyle" id="hr-espresso" class="state-input">
+      <input type="radio" name="hairstyle" id="hr-auburn" class="state-input">
+
+      <!-- 7. ФОТОЗОНА (6 фонов) -->
+      <input type="radio" name="photobg" id="pz-clouds" class="state-input" checked>
+      <input type="radio" name="photobg" id="pz-neon-pink" class="state-input">
+      <input type="radio" name="photobg" id="pz-latina-sunset" class="state-input">
+      <input type="radio" name="photobg" id="pz-marshmallow" class="state-input">
+      <input type="radio" name="photobg" id="pz-studio-glow" class="state-input">
+      <input type="radio" name="photobg" id="pz-sakura-mist" class="state-input">
+
+      <!-- ВКЛАДКИ -->
+      <input type="radio" name="tab" id="tab-clothes" class="state-input" checked>
+      <input type="radio" name="tab" id="tab-makeup" class="state-input">
+      <input type="radio" name="tab" id="tab-photo" class="state-input">
+
+      <div class="studio-grid">
+
+        <!-- ЛЕВАЯ КОЛОНКА: РЕАЛИСТИЧНАЯ МОДЕЛЬ В ФОТОЗОНЕ -->
+        <section class="model-stage-wrap" aria-label="Модель и фотозона">
+          <div class="photo-frame">
+            <div class="photo-badge">📸 ФОТОЗОНА • PINK GLOW</div>
+
+            <div class="real-model">
+              <!-- Задние волосы -->
+              <div class="rm-hair-back"></div>
+
+              <!-- Уши -->
+              <div class="rm-ear rm-ear--l"></div>
+              <div class="rm-ear rm-ear--r"></div>
+
+              <!-- Лицо с объёмной светотенью -->
+              <div class="rm-face">
+                <div class="rm-bronzer"></div>
+                <div class="rm-eyeshadow"></div>
+                <div class="rm-brows">
+                  <span></span>
+                  <span></span>
+                </div>
+                <div class="rm-eyes">
+                  <div class="rm-eye">
+                    <span class="rm-iris"></span>
+                    <span class="rm-catchlight"></span>
+                    <span class="rm-lash"></span>
+                  </div>
+                  <div class="rm-eye">
+                    <span class="rm-iris"></span>
+                    <span class="rm-catchlight"></span>
+                    <span class="rm-lash"></span>
+                  </div>
+                </div>
+                <div class="rm-nose"></div>
+                <div class="rm-blush"></div>
+                <div class="rm-highlighter"></div>
+                <div class="rm-lips"></div>
+                <div class="rm-hair-front"></div>
+              </div>
+
+              <!-- Шея и ключицы -->
+              <div class="rm-neck">
+                <div class="rm-collarbones"></div>
+              </div>
+
+              <!-- Тело + отдельные слои одежды -->
+              <div class="rm-upper-body">
+                <!-- Руки -->
+                <div class="rm-arm rm-arm--l">
+                  <span class="rm-sleeve-l"></span>
+                  <span class="rm-hand"></span>
+                </div>
+
+                <!-- Торс -->
+                <div class="rm-torso">
+                  <!-- Отдельный слой: Майка или Футболка -->
+                  <div class="rm-topwear"></div>
+                </div>
+
+                <div class="rm-arm rm-arm--r">
+                  <span class="rm-sleeve-r"></span>
+                  <span class="rm-hand"></span>
+                </div>
+
+                <!-- Отдельный слой: Платье -->
+                <div class="rm-dresswear"></div>
+              </div>
+
+              <!-- Отдельный слой: Штаны + ноги -->
+              <div class="rm-lower-body">
+                <div class="rm-leg rm-leg--l">
+                  <span class="rm-pants-leg"></span>
+                  <span class="rm-foot"></span>
+                </div>
+                <div class="rm-leg rm-leg--r">
+                  <span class="rm-pants-leg"></span>
+                  <span class="rm-foot"></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="photo-caption">
+              <span class="neon-pink-text">✦</span> Готово к съёмке
+            </div>
+          </div>
+        </section>
+
+        <!-- ПРАВАЯ КОЛОНКА: 51 ВИЗУАЛЬНАЯ КАРТОЧКА -->
+        <aside class="controls-panel" aria-label="Выбор одежды, макияжа и фотозоны">
+
+          <div class="tabs-bar">
+            <label for="tab-clothes" class="tab-btn">👚 Одежда и волосы</label>
+            <label for="tab-makeup" class="tab-btn">💄 Макияж (Латина+)</label>
+            <label for="tab-photo" class="tab-btn">📷 Фотозона</label>
+          </div>
+
+          <!-- ВКЛАДКА 1: МАЙКИ/ФУТБОЛКИ (8) + ШТАНЫ (7) + ПЛАТЬЯ (6) + ВОЛОСЫ (6) = 27 -->
+          <div class="panel-box panel-box--clothes">
+            <h2 class="cloud-heading">Майки и футболки (отдельно)</h2>
+            <div class="visual-grid">
+              <label for="top-tee-pink" class="swatch-card"><span class="swatch-dot sw-t-pink">👕</span><small>Футболка роза</small></label>
+              <label for="top-tee-white" class="swatch-card"><span class="swatch-dot sw-t-white">👕</span><small>Футболка белая</small></label>
+              <label for="top-tank-neon" class="swatch-card"><span class="swatch-dot sw-t-neon">👚</span><small>Майка неон</small></label>
+              <label for="top-tank-latina" class="swatch-card"><span class="swatch-dot sw-t-latina">🔥</span><small>Топ Латина</small></label>
+              <label for="top-tee-berry" class="swatch-card"><span class="swatch-dot sw-t-berry">👕</span><small>Футболка ягода</small></label>
+              <label for="top-tank-peach" class="swatch-card"><span class="swatch-dot sw-t-peach">👚</span><small>Майка персик</small></label>
+              <label for="top-tee-lilac" class="swatch-card"><span class="swatch-dot sw-t-lilac">👕</span><small>Футболка сирень</small></label>
+              <label for="top-none" class="swatch-card"><span class="swatch-dot sw-off">∅</span><small>Без топа</small></label>
+            </div>
+
+            <h2 class="cloud-heading">Штаны (отдельно от верха)</h2>
+            <div class="visual-grid">
+              <label for="bot-pants-pink" class="swatch-card"><span class="swatch-dot sw-p-pink">👖</span><small>Штаны розовые</small></label>
+              <label for="bot-pants-denim" class="swatch-card"><span class="swatch-dot sw-p-denim">👖</span><small>Джинсы</small></label>
+              <label for="bot-pants-cream" class="swatch-card"><span class="swatch-dot sw-p-cream">👖</span><small>Штаны крем</small></label>
+              <label for="bot-pants-choc" class="swatch-card"><span class="swatch-dot sw-p-choc">👖</span><small>Шоколад</small></label>
+              <label for="bot-pants-neon" class="swatch-card"><span class="swatch-dot sw-p-neon">👖</span><small>Неон-брюки</small></label>
+              <label for="bot-pants-black" class="swatch-card"><span class="swatch-dot sw-p-black">👖</span><small>Чёрные</small></label>
+              <label for="bot-none" class="swatch-card"><span class="swatch-dot sw-off">∅</span><small>Без штанов</small></label>
+            </div>
+
+            <h2 class="cloud-heading">Платья (отдельный наряд)</h2>
+            <div class="visual-grid visual-grid--3">
+              <label for="drs-off" class="swatch-card"><span class="swatch-dot sw-off">✕</span><small>Без платья</small></label>
+              <label for="drs-pink-silk" class="swatch-card"><span class="swatch-dot sw-d-silk">👗</span><small>Шёлк розовый</small></label>
+              <label for="drs-latina-gold" class="swatch-card"><span class="swatch-dot sw-d-latina">✨</span><small>Латина сияние</small></label>
+              <label for="drs-neon-rose" class="swatch-card"><span class="swatch-dot sw-d-neon">👗</span><small>Неон-роза</small></label>
+              <label for="drs-pearl-midi" class="swatch-card"><span class="swatch-dot sw-d-pearl">🤍</span><small>Жемчужное</small></label>
+              <label for="drs-berry-velvet" class="swatch-card"><span class="swatch-dot sw-d-berry">🌺</span><small>Ягодное</small></label>
+            </div>
+
+            <h2 class="cloud-heading">Волосы</h2>
+            <div class="visual-grid visual-grid--3">
+              <label for="hr-chestnut" class="swatch-card"><span class="swatch-dot sw-h-1">〰️</span><small>Каштан</small></label>
+              <label for="hr-latina-curls" class="swatch-card"><span class="swatch-dot sw-h-2">🔥</span><small>Латина локоны</small></label>
+              <label for="hr-honey-blonde" class="swatch-card"><span class="swatch-dot sw-h-3">✨</span><small>Медовый блонд</small></label>
+              <label for="hr-pink-glow" class="swatch-card"><span class="swatch-dot sw-h-4">💗</span><small>Розовый неон</small></label>
+              <label for="hr-espresso" class="swatch-card"><span class="swatch-dot sw-h-5">🤎</span><small>Эспрессо</small></label>
+              <label for="hr-auburn" class="swatch-card"><span class="swatch-dot sw-h-6">🍒</span><small>Медно-вишнёвый</small></label>
+            </div>
+
+            <div class="next-row">
+              <label for="tab-makeup" class="btn-soft-neon">Дальше: Макияж →</label>
+            </div>
+          </div>
+
+          <!-- ВКЛАДКА 2: МАКИЯЖ ЛАТИНА И ДРУГИЕ (10) + ПОМАДА (8) = 18 -->
+          <div class="panel-box panel-box--makeup">
+            <h2 class="cloud-heading">Стиль макияжа: Латина и другие (10)</h2>
+            <div class="visual-grid">
+              <label for="mk-latina-glow" class="swatch-card"><span class="swatch-dot sw-m-latina1">🌞</span><small>Латина Глоу</small></label>
+              <label for="mk-latina-bronzer" class="swatch-card"><span class="swatch-dot sw-m-latina2">🤎</span><small>Латина Бронз</small></label>
+              <label for="mk-pink-neon" class="swatch-card"><span class="swatch-dot sw-m-neon">💗</span><small>Розовый неон</small></label>
+              <label for="mk-soft-nude" class="swatch-card"><span class="swatch-dot sw-m-nude">🤍</span><small>Мягкий нюд</small></label>
+              <label for="mk-cherry-glam" class="swatch-card"><span class="swatch-dot sw-m-cherry">🍒</span><small>Вишнёвый глэм</small></label>
+              <label for="mk-peach-sun" class="swatch-card"><span class="swatch-dot sw-m-peach">🍑</span><small>Персик сан</small></label>
+              <label for="mk-rose-doll" class="swatch-card"><span class="swatch-dot sw-m-doll">🎀</span><small>Розовая кукла</small></label>
+              <label for="mk-velvet-berry" class="swatch-card"><span class="swatch-dot sw-m-berry">🍓</span><small>Ягодный бархат</small></label>
+              <label for="mk-lilac-dew" class="swatch-card"><span class="swatch-dot sw-m-lilac">🦋</span><small>Сиреневая роса</small></label>
+              <label for="mk-crystal-pink" class="swatch-card"><span class="swatch-dot sw-m-crystal">💎</span><small>Кристалл</small></label>
+            </div>
+
+            <h2 class="cloud-heading">Помада и блеск губ (отдельно, 8)</h2>
+            <div class="visual-grid">
+              <label for="lip-latina-caramel" class="swatch-card"><span class="swatch-dot sw-l-1">💋</span><small>Латина карамель</small></label>
+              <label for="lip-neon-pink" class="swatch-card"><span class="swatch-dot sw-l-2">💋</span><small>Неон-роза</small></label>
+              <label for="lip-berry-wine" class="swatch-card"><span class="swatch-dot sw-l-3">💋</span><small>Ягодное вино</small></label>
+              <label for="lip-soft-rose" class="swatch-card"><span class="swatch-dot sw-l-4">💋</span><small>Нежная роза</small></label>
+              <label for="lip-peach-gloss" class="swatch-card"><span class="swatch-dot sw-l-5">💋</span><small>Персик блеск</small></label>
+              <label for="lip-hot-magenta" class="swatch-card"><span class="swatch-dot sw-l-6">💋</span><small>Яркая маджента</small></label>
+              <label for="lip-cinnamon" class="swatch-card"><span class="swatch-dot sw-l-7">💋</span><small>Корица-латина</small></label>
+              <label for="lip-nude-silk" class="swatch-card"><span class="swatch-dot sw-l-8">💋</span><small>Шёлковый нюд</small></label>
+            </div>
+
+            <div class="next-row">
+              <label for="tab-photo" class="btn-soft-neon">В фотозону 📸</label>
+            </div>
+          </div>
+
+          <!-- ВКЛАДКА 3: ФОТОЗОНА (6) -->
+          <div class="panel-box panel-box--photo">
+            <h2 class="cloud-heading">Выбери место для фото (6 фонов)</h2>
+            <div class="visual-grid visual-grid--3">
+              <label for="pz-clouds" class="swatch-card"><span class="swatch-dot sw-bg-1">☁️</span><small>Розовые облака</small></label>
+              <label for="pz-neon-pink" class="swatch-card"><span class="swatch-dot sw-bg-2">💗</span><small>Неоновый зал</small></label>
+              <label for="pz-latina-sunset" class="swatch-card"><span class="swatch-dot sw-bg-3">🌅</span><small>Латина закат</small></label>
+              <label for="pz-marshmallow" class="swatch-card"><span class="swatch-dot sw-bg-4">🍬</span><small>Зефир</small></label>
+              <label for="pz-studio-glow" class="swatch-card"><span class="swatch-dot sw-bg-5">✨</span><small>Студийный свет</small></label>
+              <label for="pz-sakura-mist" class="swatch-card"><span class="swatch-dot sw-bg-6">🌸</span><small>Сакура дымка</small></label>
+            </div>
+
+            <p class="photo-tip">
+              Нажми и удерживай кнопку для <span class="neon-pink-text">неоновой вспышки</span>!
+            </p>
+            <div class="flash-trigger" tabindex="0">✨ ВСПЫШКА КАДРА ✨</div>
+          </div>
+
+        </aside>
+      </div>
+    </main>
+
+  </div>
+
+</body>
+</html>

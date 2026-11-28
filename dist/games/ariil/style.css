@@ -1,0 +1,171 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    overscroll-behavior: none;
+}
+
+body {
+    background: #101014;
+    color: white;
+    font-family: Arial, sans-serif;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    touch-action: none;
+    user-select: none;
+}
+
+.game {
+    width: 100%;
+    height: 100%;
+    max-width: 500px;
+
+    display: flex;
+    flex-direction: column;
+
+    padding: 10px;
+    gap: 10px;
+}
+
+h1 {
+    text-align: center;
+    color: #ff3030;
+    font-size: clamp(22px, 6vw, 32px);
+    letter-spacing: 2px;
+    flex-shrink: 0;
+}
+
+.hud {
+    display: flex;
+    justify-content: space-between;
+    background: #25252d;
+    padding: 12px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: bold;
+    flex-shrink: 0;
+}
+
+.hud span {
+    color: #ff4545;
+}
+
+.game-area {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+    border: 2px solid #555;
+    border-radius: 12px;
+}
+
+canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+    touch-action: none;
+}
+
+.overlay {
+    position: absolute;
+    inset: 0;
+    background: #000d;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+    gap: 20px;
+    padding: 20px;
+}
+
+.overlay h2 {
+    color: #ff3030;
+    font-size: 27px;
+}
+
+.overlay p {
+    font-size: 15px;
+}
+
+.overlay button {
+    padding: 16px 30px;
+    background: #ff3030;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 17px;
+    font-weight: bold;
+}
+
+.hidden {
+    display: none;
+}
+
+.controls {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-shrink: 0;
+}
+
+.controls button {
+    flex: 1;
+    max-width: 160px;
+    height: clamp(55px, 10vh, 80px);
+
+    border: none;
+    border-radius: 15px;
+
+    background: #ff3030;
+    color: white;
+
+    font-size: 32px;
+    font-weight: bold;
+
+    box-shadow: 0 5px #991c1c;
+    touch-action: none;
+}
+
+.controls button:active {
+    transform: translateY(4px);
+    box-shadow: none;
+}
+
+.hint {
+    color: #999;
+    font-size: 12px;
+    text-align: center;
+    flex-shrink: 0;
+}
+
+@media (max-height: 500px) {
+    .game {
+        gap: 5px;
+        padding: 5px;
+    }
+
+    h1 {
+        font-size: 20px;
+    }
+
+    .controls button {
+        height: 45px;
+    }
+
+    .hint {
+        display: none;
+    }
+}

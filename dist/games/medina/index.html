@@ -1,0 +1,51 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>2048 NEON 5x5</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+<main class="game">
+    <header>
+        <div>
+            <h1>2048</h1>
+            <p>NEON EDITION · 5×5</p>
+        </div>
+        <button id="restart">↻</button>
+    </header>
+
+    <section class="scores">
+        <div class="score">
+            <span>СЧЁТ</span>
+            <strong id="score">0</strong>
+        </div>
+        <div class="score">
+            <span>РЕКОРД</span>
+            <strong id="best">0</strong>
+        </div>
+    </section>
+
+    <p class="description">
+        Соединяй одинаковые кубики!
+    </p>
+
+    <div class="board-container">
+        <div id="board" class="board"></div>
+    </div>
+
+    <p id="message">Сделай первый ход!</p>
+
+    <button id="newGame" class="new-game">
+        НОВАЯ ИГРА
+    </button>
+
+    <footer>2048 NEON</footer>
+</main>
+
+</body>
+</html>

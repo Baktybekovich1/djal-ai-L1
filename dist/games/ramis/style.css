@@ -1,0 +1,129 @@
+
+.mobile-controls {
+    display: none;
+    position: absolute;
+    bottom: 25px;
+    left: 20px;
+    right: 20px;
+    justify-content: space-between;
+    align-items: end;
+    z-index: 10;
+    pointer-events: none;
+}
+
+.move-buttons {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    pointer-events: auto;
+}
+
+.move-buttons div {
+    display: flex;
+    gap: 6px;
+}
+
+.move-buttons button {
+    width: 55px;
+    height: 55px;
+    border-radius: 15px;
+    background: #263e2d;
+    color: white;
+    border: 2px solid #91a991;
+    font-size: 22px;
+    touch-action: none;
+}
+
+.shoot {
+    width: 85px;
+    height: 85px;
+    border-radius: 50%;
+    background: #d52525;
+    border: 3px solid white;
+    font-size: 32px;
+    pointer-events: auto;
+    touch-action: none;
+}
+
+@media (max-width: 768px) {
+    .mobile-controls {
+        display: flex;
+    }
+
+    .stat {
+        font-size: 13px;
+    }
+
+    .top-panel {
+        height: 50px;
+    }
+
+    body {
+        touch-action: none;
+        user-select: none;
+    }
+}
+
+@media (max-height: 500px) {
+    .mobile-controls {
+        bottom: 8px;
+    }
+
+    .move-buttons button {
+        width: 43px;
+        height: 43px;
+    }
+
+    .shoot {
+        width: 65px;
+        height: 65px;
+    }
+}
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+}
+
+.game {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100dvh;
+    overflow: hidden;
+}
+
+canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+    touch-action: none;
+}
+.top-panel {
+    width: 100%;
+}
+
+@media (max-width: 768px) {
+    .game {
+        width: 100vw;
+        height: 100dvh;
+    }
+
+    .top-panel {
+        height: 45px;
+    }
+
+    .stat {
+        font-size: 12px;
+    }
+
+    .mobile-controls {
+        display: flex;
+    }
+}

@@ -1,0 +1,122 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+    <meta name="theme-color" content="#100b27">
+    <title>GEM RUSH 2.0</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+    <header>
+        <div class="logo">💎 GEM RUSH</div>
+        <button class="coin-display" id="coinDisplay">
+            🪙 <span id="coins">0</span>
+        </button>
+    </header>
+
+    <main id="homeScreen" class="screen">
+        <div class="hero">
+            <div class="orbit orbit-one"></div>
+            <div class="orbit orbit-two"></div>
+            <div class="hero-crystal">💎</div>
+            <div class="sparkle s1">✦</div>
+            <div class="sparkle s2">✧</div>
+            <div class="sparkle s3">✦</div>
+        </div>
+
+        <div class="eyebrow">MAGICAL ARCADE ADVENTURE</div>
+        <h1>GEM <span>RUSH</span></h1>
+        <p class="subtitle">Собирай сокровища. Избегай опасностей.<br>Стань легендой!</p>
+
+        <div class="record">
+            <span>🏆 ТВОЙ РЕКОРД</span>
+            <b id="bestScore">0</b>
+        </div>
+
+        <button class="primary-btn" id="playBtn">ИГРАТЬ <span>➜</span></button>
+
+        <button class="secondary-btn" id="shopBtn">✨ МАГАЗИН ПЕРСОНАЖЕЙ</button>
+    </main>
+
+    <main id="gameScreen" class="screen hidden">
+        <div class="game-stats">
+            <div class="stat">
+                <small>СЧЁТ</small>
+                <b id="score">0</b>
+            </div>
+            <div class="stat">
+                <small>КОМБО</small>
+                <b id="combo">x1</b>
+            </div>
+            <div class="stat">
+                <small>ЖИЗНИ</small>
+                <b id="lives">❤️❤️❤️</b>
+            </div>
+        </div>
+
+        <div class="arena">
+            <canvas id="gameCanvas"></canvas>
+            <div class="wave-label" id="waveLabel">LEVEL 1</div>
+            <div class="combo-pop" id="comboPop"></div>
+        </div>
+
+        <div class="game-controls">
+            <div class="control-hint">СВАЙПАЙ ВЛЕВО И ВПРАВО</div>
+            <button id="pauseBtn" class="pause-btn">Ⅱ</button>
+        </div>
+    </main>
+
+    <main id="shopScreen" class="screen hidden">
+        <div class="page-heading">
+            <button class="back-btn" id="backBtn">←</button>
+            <div>
+                <div class="eyebrow">CUSTOMIZATION</div>
+                <h2>МАГАЗИН</h2>
+            </div>
+            <div class="shop-coins">🪙 <span id="shopCoins">0</span></div>
+        </div>
+
+        <div class="character-preview">
+            <div id="previewCharacter">💜</div>
+            <p id="selectedName">PURPLE SPIRIT</p>
+        </div>
+
+        <div class="skins" id="skins"></div>
+
+        <button class="primary-btn" id="buyBtn">ВЫБРАТЬ</button>
+    </main>
+
+    <div id="pauseScreen" class="overlay hidden">
+        <div class="modal">
+            <div class="modal-icon">⏸️</div>
+            <h2>ПАУЗА</h2>
+            <button class="primary-btn" id="resumeBtn">ПРОДОЛЖИТЬ</button>
+            <button class="secondary-btn" id="homeBtn">В ГЛАВНОЕ МЕНЮ</button>
+        </div>
+    </div>
+
+    <div id="overScreen" class="overlay hidden">
+        <div class="modal">
+            <div class="modal-icon">🌟</div>
+            <div class="eyebrow">GAME OVER</div>
+            <h2>КОНЕЦ ИГРЫ</h2>
+            <p>Твой результат</p>
+            <div class="final-score" id="finalScore">0</div>
+            <p>Заработано монет: <b id="earnedCoins">0</b></p>
+            <button class="primary-btn" id="retryBtn">ЕЩЁ РАЗ ↻</button>
+            <button class="secondary-btn" id="overHomeBtn">В МЕНЮ</button>
+        </div>
+    </div>
+
+    <footer>GEM RUSH 2.0 <span>•</span> MADE FOR MOBILE</footer>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

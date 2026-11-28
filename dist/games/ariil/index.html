@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0,
+          maximum-scale=1.0, user-scalable=no">
+
+    <meta name="theme-color" content="#101014">
+
+    <title>Street Racing Mobile</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main class="game">
+        <h1>STREET RACING</h1>
+
+        <div class="hud">
+            <div>СЧЁТ: <span id="score">0</span></div>
+            <div>СКОРОСТЬ: <span id="speed">125</span></div>
+        </div>
+
+        <div class="game-area">
+            <canvas id="gameCanvas"></canvas>
+
+            <div class="overlay" id="startScreen">
+                <h2>STREET RACING</h2>
+                <p>Управляй машиной и избегай столкновений!</p>
+                <button id="startBtn">НАЧАТЬ</button>
+            </div>
+
+            <div class="overlay hidden" id="gameOver">
+                <h2>АВАРИЯ!</h2>
+                <p>Счёт: <span id="finalScore">0</span></p>
+                <button id="restartBtn">ЗАНОВО</button>
+            </div>
+        </div>
+
+        <div class="controls">
+            <button id="leftBtn">◀</button>
+            <button id="rightBtn">▶</button>
+        </div>
+
+        <p class="hint">Используй кнопки для управления машиной</p>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
