@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10152d">
+  <title>Endeless Runner</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="game-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Endeless Runner">
+        <span class="brand-mark">✦</span>
+        <span>ENDELESS <b>RUNNER</b></span>
+      </a>
+      <div class="top-stats">
+        <div class="stat"><span class="stat-label">РЕКОРД</span><strong id="best">0</strong></div>
+        <button class="sound-btn" id="soundBtn" type="button" aria-label="Звук включён">♫</button>
+      </div>
+    </header>
+
+    <section class="game-card" aria-label="Игра Endeless Runner">
+      <div class="hud">
+        <div class="hud-score"><span>СЧЁТ</span><strong id="score">00000</strong></div>
+        <div class="hud-coins"><span class="coin-icon">●</span><strong id="coins">0</strong></div>
+        <div class="hud-speed"><span>СКОРОСТЬ</span><strong id="speed">1.0x</strong></div>
+      </div>
+
+      <canvas id="game" width="960" height="540" aria-label="Игровое поле"></canvas>
+
+      <div class="overlay" id="overlay">
+        <div class="panel">
+          <div class="eyebrow" id="eyebrow">ГОТОВ К ЗАБЕГУ?</div>
+          <h1 id="panelTitle">БЕГИ.<br><span>НЕ ОСТАНАВЛИВАЙСЯ.</span></h1>
+          <p id="panelText">Уворачивайся от препятствий, собирай монеты и поставь новый рекорд!</p>
+          <button class="primary-btn" id="startBtn" type="button">НАЧАТЬ ИГРУ <span>→</span></button>
+          <div class="hint">ПРОБЕЛ / ↑ / W — ПРЫЖОК <i>•</i> ↓ / S — СКОЛЬЖЕНИЕ</div>
+        </div>
+      </div>
+
+      <div class="mobile-controls">
+        <button id="jumpBtn" type="button" aria-label="Прыжок">↑</button>
+        <button id="slideBtn" type="button" aria-label="Скользить">↓</button>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>БЕСКОНЕЧНЫЙ ЗАБЕГ · СОБЕРИ ВСЕ МОНЕТЫ</span>
+      <span>УПРАВЛЕНИЕ: КЛАВИАТУРА ИЛИ КНОПКИ</span>
+    </footer>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>

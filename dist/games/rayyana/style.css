@@ -1,0 +1,35 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap');
+:root{--bg:#090d1d;--panel:#111a35;--cyan:#4de8f4;--pink:#ff4fa3;--text:#f4f7ff}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0%,#1c2850 0%,#0b1024 48%,#070a16 100%);color:var(--text);font-family:Inter,Arial,sans-serif;display:grid;place-items:center;padding:24px}
+.game-shell{width:min(1100px,100%)}
+.topbar,.footer{display:flex;justify-content:space-between;align-items:center}
+.topbar{margin:0 4px 16px}
+.brand{display:flex;align-items:center;gap:11px;color:#fff;text-decoration:none;font:800 17px Orbitron,sans-serif;letter-spacing:1.5px}
+.brand b{color:var(--cyan)}
+.brand-mark{display:grid;place-items:center;width:35px;height:35px;border:1px solid #4de8f477;border-radius:11px;color:var(--cyan);font-size:22px;box-shadow:0 0 20px #4de8f422}
+.top-stats{display:flex;align-items:center;gap:20px}
+.stat{display:grid;gap:2px;text-align:right}.stat-label,.hud span{font-size:9px;letter-spacing:2px;color:#8b98bd;font-weight:700}
+.stat strong{font:700 17px Orbitron;color:var(--cyan)}
+.sound-btn{width:37px;height:37px;border:1px solid #ffffff25;border-radius:11px;background:#ffffff0a;color:#dce7ff;font-size:19px;cursor:pointer}
+.game-card{position:relative;overflow:hidden;border:1px solid #6474a455;border-radius:22px;background:#111a35;box-shadow:0 25px 80px #0009,0 0 50px #4de8f411}
+canvas{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#101a36}
+.hud{position:absolute;z-index:2;top:20px;left:25px;right:25px;display:flex;align-items:flex-start;justify-content:space-between;pointer-events:none}
+.hud-score,.hud-speed{display:grid;gap:3px}.hud strong{font:700 20px Orbitron;color:white;text-shadow:0 0 12px #4de8f455}
+.hud-coins{display:flex;align-items:center;gap:8px;padding:7px 13px;background:#0a1128aa;border:1px solid #ffffff1a;border-radius:30px}
+.hud-coins strong{font-size:15px}.coin-icon{color:#ffd65b!important;font-size:17px!important;text-shadow:0 0 12px #ffca45}
+.hud-speed{text-align:right}.hud-speed strong{color:var(--cyan);font-size:15px}
+.overlay{position:absolute;inset:0;z-index:3;display:grid;place-items:center;background:linear-gradient(90deg,#090f25dd,#101936aa,#090f25dd);transition:opacity .25s}
+.overlay.hidden{opacity:0;pointer-events:none}
+.panel{width:min(560px,90%);text-align:center;padding:35px 20px}
+.eyebrow{font:700 10px Orbitron;letter-spacing:4px;color:var(--cyan);margin-bottom:15px}
+h1{font:900 clamp(29px,5vw,53px)/1.12 Orbitron,sans-serif;letter-spacing:-1.5px;margin:0 0 16px;text-shadow:0 4px 35px #0008}
+h1 span{color:var(--cyan)}
+.panel p{max-width:430px;margin:0 auto 25px;color:#b4bfdc;font-size:14px;line-height:1.7}
+.primary-btn{border:0;border-radius:12px;padding:16px 25px;background:linear-gradient(100deg,#38dce9,#7b7cff);color:#081229;font:900 12px Orbitron;letter-spacing:1.5px;cursor:pointer;box-shadow:0 8px 28px #4de8f444;transition:transform .2s,filter .2s}
+.primary-btn:hover{transform:translateY(-2px);filter:brightness(1.1)}.primary-btn span{font-size:18px;margin-left:12px}
+.hint{margin-top:25px;color:#7886aa;font-size:9px;font-weight:700;letter-spacing:1.3px}.hint i{color:var(--pink);font-style:normal;margin:0 7px}
+.footer{margin:14px 4px 0;color:#647294;font-size:9px;font-weight:700;letter-spacing:1.4px}
+.mobile-controls{display:none;position:absolute;bottom:15px;left:0;right:0;justify-content:space-between;padding:0 18px;z-index:2;pointer-events:none}
+.mobile-controls button{pointer-events:auto;width:55px;height:55px;border-radius:16px;border:1px solid #ffffff44;background:#101a35bb;color:white;font-size:25px;backdrop-filter:blur(8px)}
+@media(max-width:650px){body{padding:12px}.topbar{margin-bottom:10px}.brand{font-size:13px}.footer{font-size:8px;line-height:1.5;gap:12px}.footer span:last-child{text-align:right}.hud{top:12px;left:14px;right:14px}.hud strong{font-size:15px}.hud span{font-size:8px}.panel{padding:20px 8px}.panel p{font-size:12px}.hint{font-size:7px}.mobile-controls{display:flex}}
