@@ -40,12 +40,12 @@ python3 -m http.server 8000 --directory games-arcade/dist
 
 **https://djal-ai-1-arcade.vercel.app** — проект `djal-ai-1-arcade` в Vercel.
 
-Обновить сайт после новых игр:
+Обновить сайт после новых игр — пересобрать и запушить, Vercel выложит сам (автодеплой из ветки `main`,
+корневая папка проекта в Vercel — `dist`):
 
 ```bash
 python3 games-arcade/build.py
-cd games-arcade/dist && npx vercel deploy --prod --yes
-cd .. && git add -A && git commit -m "Новые игры" && git push
+cd games-arcade && git add -A && git commit -m "Новые игры" && git push
 ```
 
 Код лежит в https://github.com/Baktybekovich1/djal-ai-L1 (в репозитории только аркада —
