@@ -1,0 +1,45 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mario Horror Adventure</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h1>🍄 MARIO HORROR</h1>
+
+<div class="stats">
+  Уровень: <span id="level">1</span>/10
+  &nbsp; | &nbsp;
+  Черепа: <span id="score">0</span>
+</div>
+
+<canvas id="game" width="800" height="450"></canvas>
+
+<div class="controls">
+  <button id="left">⬅</button>
+  <button id="jump">⬆ ПРЫЖОК</button>
+  <button id="right">➡</button>
+  <button id="reset">🔄 Заново</button>
+</div>
+
+<p>Управление: стрелки или A/D, пробел — прыжок.</p>
+
+<div id="scare" class="overlay">
+  <div class="monster">👹</div>
+  <h1>АААААА!!!</h1>
+  <button id="continue">Продолжить</button>
+</div>
+
+<div id="victory" class="overlay">
+  <h1>🏆 ПОБЕДА!</h1>
+  <h2>Ты прошёл все 10 уровней!</h2>
+  <button id="again">Играть снова</button>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

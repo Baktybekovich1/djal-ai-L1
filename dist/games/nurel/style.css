@@ -1,0 +1,84 @@
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #210000;
+  color: white;
+  font-family: Arial, sans-serif;
+  text-align: center;
+}
+
+h1 {
+  color: #ff2929;
+  text-shadow: 3px 3px black;
+}
+
+.stats {
+  font-size: 21px;
+  margin: 12px;
+}
+
+canvas {
+  display: block;
+  width: 800px;
+  max-width: 96%;
+  height: auto;
+  margin: 15px auto;
+  border: 5px solid #ff2020;
+  border-radius: 8px;
+  background: #c90000;
+}
+
+.controls {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 15px;
+}
+
+button {
+  padding: 13px 22px;
+  border: 2px solid #ff3030;
+  border-radius: 10px;
+  background: #580000;
+  color: white;
+  font-size: 19px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #b00000;
+}
+
+.overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  background: #ed0000;
+  color: black;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+}
+
+.monster {
+  font-size: min(45vw, 250px);
+  animation: shake .08s infinite;
+}
+
+@keyframes shake {
+  0% {transform: rotate(-5deg) scale(1.05)}
+  50% {transform: rotate(5deg) scale(.95)}
+  100% {transform: rotate(-5deg) scale(1.05)}
+}
+
+#victory {
+  background: #170000;
+  color: white;
+}
