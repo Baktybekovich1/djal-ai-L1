@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080b0d">
+  <title>Последний выживший — хоррор-квест</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="noise"></div>
+  <main class="game">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">☠</span><span>ПОСЛЕДНИЙ<br>ВЫЖИВШИЙ</span></div>
+      <div class="timer-wrap">
+        <span class="timer-label">ДО ВЫХОДА</span>
+        <div id="timer" class="timer">10:00</div>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="eyebrow"><span class="pulse"></span> СИГНАЛ ПОТЕРЯН · НЕИЗВЕСТНАЯ ЛОКАЦИЯ</div>
+      <h1 id="scene-title">ГОРОД, КОТОРОГО НЕТ</h1>
+      <div class="scene-image" id="scene-image" aria-label="Заброшенный город ночью">
+        <div class="moon"></div><div class="city city-back"></div><div class="city city-front"></div>
+        <div class="fog fog-one"></div><div class="fog fog-two"></div>
+        <div class="street"></div>
+      </div>
+    </section>
+
+    <section class="story-panel">
+      <div class="chapter" id="chapter">ГЛАВА 01 / ПРОБУЖДЕНИЕ</div>
+      <p id="story">Ты просыпаешься посреди заброшенного города. Вокруг — ни души. Разбитые окна, пустые улицы и странная тишина. Телефон вибрирует. На экране появляется сообщение:</p>
+      <div class="message" id="message">
+        <div class="message-head"><span>НЕИЗВЕСТНЫЙ НОМЕР</span><span>СЕЙЧАС</span></div>
+        <p>«У тебя есть 10 минут, чтобы найти выход. Не доверяй никому».</p>
+      </div>
+      <p id="extra-story">Вдруг за спиной раздаётся голос: «Эй, подожди! Я знаю, как отсюда выбраться!» Ты оборачиваешься и видишь незнакомца с фонариком.</p>
+      <div class="choices" id="choices">
+        <button class="choice" data-choice="stranger"><span class="choice-number">01</span><span><b>Пойти за незнакомцем</b><small>Он говорит, что знает выход.</small></span><span class="arrow">↗</span></button>
+        <button class="choice" data-choice="run"><span class="choice-number">02</span><span><b>Убежать от него</b><small>Лучше не доверять незнакомцам.</small></span><span class="arrow">↗</span></button>
+        <button class="choice" data-choice="hide"><span class="choice-number">03</span><span><b>Спрятаться в ближайшем доме</b><small>Переждать и осмотреться.</small></span><span class="arrow">↗</span></button>
+      </div>
+    </section>
+    <footer><span>ВЫЖИВИ. НАЙДИ ВЫХОД. НЕ ДОВЕРЯЙ НИКОМУ.</span><button id="restart" class="restart">↻ НАЧАТЬ ЗАНОВО</button></footer>
+  </main>
+  <div id="overlay" class="overlay hidden">
+    <div class="end-card">
+      <div class="end-icon" id="end-icon">☠</div>
+      <div class="eyebrow">ИСТОРИЯ ЗАВЕРШЕНА</div>
+      <h2 id="end-title">КОНЕЦ</h2>
+      <p id="end-text"></p>
+      <button id="again" class="primary-btn">ИГРАТЬ СНОВА</button>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
