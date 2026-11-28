@@ -1,65 +1,85 @@
+Index
+ · HTML
+
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Шахматы — Frontend Edition</title>
-  <link rel="stylesheet" href="style.css" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Шахматы</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="app">
-    <header class="header">
-      <h1>Шахматы</h1>
-      <div class="controls">
-        <label class="mode-select">
-          Режим:
-          <select id="gameMode">
-            <option value="pvp">2 игрока</option>
-            <option value="ai-black">Против ИИ (я за белых)</option>
-            <option value="ai-white">Против ИИ (я за чёрных)</option>
-          </select>
-        </label>
-        <button id="undoBtn" class="btn btn-secondary" title="Отменить ход">Отменить</button>
-        <button id="restartBtn" class="btn btn-primary">Новая игра</button>
-      </div>
-    </header>
-
-    <main class="board-layout">
-      <section class="board-column">
-        <div class="captured-bar" id="capturedByBlack" aria-label="Взятые белые фигуры"></div>
-
-        <div class="board-wrapper">
-          <div id="board" class="board" role="grid" aria-label="Шахматная доска"></div>
-        </div>
-
-        <div class="captured-bar" id="capturedByWhite" aria-label="Взятые чёрные фигуры"></div>
-      </section>
-
-      <aside class="sidebar">
-        <div class="status-card">
-          <div class="turn-indicator">
-            <span id="turnDot" class="dot white-dot"></span>
-            <span id="statusText">Ход белых</span>
-          </div>
-          <div id="checkBanner" class="check-banner hidden">ШАХ!</div>
-        </div>
-
-        <div class="history-card">
-          <h2>История ходов</h2>
-          <ol id="moveHistory" class="move-history"></ol>
-        </div>
-      </aside>
-    </main>
+<header class="top">
+  <h1>Шахматы</h1>
+  <p>Классическая партия: против компьютера или вдвоём</p>
+</header>
+ 
+<main class="game">
+  <section class="boardArea" aria-label="Игровое поле">
+    <div class="strip" id="topStrip"><span class="who" id="topWho"></span><span class="caps" id="topCaps"></span></div>
+    <div class="frame"><div id="board" class="board" role="grid" aria-label="Шахматная доска"></div></div>
+    <div class="strip" id="botStrip"><span class="who" id="botWho"></span><span class="caps" id="botCaps"></span></div>
+  </section>
+ 
+  <aside class="panel">
+    <p id="status" class="status" aria-live="polite"></p>
+ 
+    <div class="field">
+      <label for="mode">Режим игры</label>
+      <select id="mode">
+        <option value="ai">Против компьютера</option>
+        <option value="two">Игра на двоих</option>
+      </select>
+    </div>
+    <div class="field" id="levelBox">
+      <label for="level">Уровень сложности</label>
+      <select id="level">
+        <option value="0">Лёгкий</option>
+        <option value="1" selected>Средний</option>
+        <option value="2">Сложный</option>
+      </select>
+    </div>
+    <div class="field" id="colorBox">
+      <label for="color">Ваш цвет</label>
+      <select id="color">
+        <option value="w">Белые</option>
+        <option value="b">Чёрные</option>
+      </select>
+    </div>
+ 
+    <div class="btns">
+      <button id="newGame" class="btn primary">Новая игра</button>
+      <button id="undo" class="btn">Отменить ход</button>
+      <button id="flip" class="btn">Повернуть доску</button>
+    </div>
+ 
+    <h2>Записанные ходы</h2>
+    <ol id="moves" class="moves"></ol>
+  </aside>
+</main>
+ 
+<div class="overlay" id="promo" hidden>
+  <div class="dialog" role="dialog" aria-modal="true" aria-label="Выбор фигуры">
+    <h3>Превращение пешки</h3>
+    <div class="choices" id="promoChoices"></div>
   </div>
-
-  <!-- Модальное окно превращения пешки -->
-  <div id="promotionModal" class="modal hidden" role="dialog" aria-modal="true" aria-label="Выбор фигуры">
-    <div class="modal-content">
-      <h3>Выберите фигуру для превращения</h3>
-      <div id="promotionChoices" class="promotion-choices"></div>
+</div>
+ 
+<div class="overlay" id="end" hidden>
+  <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="endTitle">
+    <h3 id="endTitle"></h3>
+    <p id="endText"></p>
+    <div class="btns">
+      <button id="endNew" class="btn primary">Сыграть ещё раз</button>
+      <button id="endClose" class="btn">Посмотреть доску</button>
     </div>
   </div>
-
-  <script src="script.js"></script>
+</div>
+ 
+<script src="script.js"></script>
 </body>
 </html>
+ 
