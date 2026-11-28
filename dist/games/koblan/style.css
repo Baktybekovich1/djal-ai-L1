@@ -1,0 +1,130 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: linear-gradient(135deg, #10152e, #243b70);
+    font-family: Arial, sans-serif;
+    color: white;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+}
+
+.game {
+    width: 100%;
+    max-width: 850px;
+    text-align: center;
+}
+
+h1 {
+    color: #ffda45;
+    font-size: 35px;
+    margin-bottom: 20px;
+    text-shadow: 0 0 15px #ff9900;
+}
+
+.stats {
+    display: flex;
+    justify-content: space-around;
+    gap: 8px;
+    margin-bottom: 15px;
+    background: #18264a;
+    padding: 15px 5px;
+    border-radius: 12px;
+    font-size: 17px;
+}
+
+.stats span {
+    color: #ffda45;
+    font-weight: bold;
+}
+
+.game-area {
+    position: relative;
+    border: 5px solid #ffca38;
+    border-radius: 15px;
+    overflow: hidden;
+    background: #172c4c;
+}
+
+canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(8, 15, 40, 0.88);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    padding: 15px;
+}
+
+.overlay h2 {
+    color: #ffda45;
+    font-size: 32px;
+}
+
+.overlay p {
+    font-size: 17px;
+}
+
+button {
+    background: linear-gradient(135deg, #ffdb38, #ff9400);
+    border: none;
+    border-radius: 12px;
+    padding: 14px 25px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    color: #342000;
+    transition: 0.2s;
+}
+
+button:hover {
+    transform: scale(1.07);
+}
+
+.controls {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-top: 18px;
+}
+
+.controls button {
+    width: 90px;
+    height: 60px;
+    font-size: 30px;
+    touch-action: none;
+}
+
+.hint {
+    margin-top: 15px;
+    color: #b9c9ee;
+}
+
+@media (max-width: 500px) {
+    h1 {
+        font-size: 25px;
+    }
+
+    .stats {
+        font-size: 13px;
+    }
+
+    .overlay h2 {
+        font-size: 24px;
+    }
+}

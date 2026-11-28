@@ -1,0 +1,41 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Лови монеты!</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="game">
+    <h1>🪙 ЛОВИ МОНЕТЫ!</h1>
+
+    <div class="stats">
+        <div>Очки: <span id="score">0</span></div>
+        <div>Рекорд: <span id="record">0</span></div>
+        <div>Пропущено: <span id="missed">0</span>/10</div>
+    </div>
+
+    <div class="game-area">
+        <canvas id="canvas" width="800" height="500"></canvas>
+
+        <div class="overlay" id="overlay">
+            <h2 id="message">Готов играть?</h2>
+            <p>Лови монеты и набирай очки!</p>
+            <button id="start">НАЧАТЬ ИГРУ</button>
+        </div>
+    </div>
+
+    <div class="controls">
+        <button id="left">⬅</button>
+        <button id="right">➡</button>
+    </div>
+
+    <p class="hint">Управление: ← → или кнопки на экране</p>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
