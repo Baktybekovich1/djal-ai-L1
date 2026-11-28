@@ -51,6 +51,7 @@ def student_name(folder):
 
 def local_refs(text):
     """Локальные файлы, на которые ссылается html/css (src, href, url())."""
+    text = re.sub(r'(["\'])data:.*?\1', "", text, flags=re.S)  # встроенные data:-картинки не проверяем
     refs = re.findall(r'(?:src|href)\s*=\s*["\']([^"\'#?]+)', text, re.I)
     refs += re.findall(r'url\(\s*["\']?([^"\')#?]+)', text, re.I)
     return [r for r in refs if not re.match(r"^(https?:|data:|mailto:|//|javascript:)", r, re.I)]
