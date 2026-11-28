@@ -45,7 +45,11 @@ python3 -m http.server 8000 --directory games-arcade/dist
 ```bash
 python3 games-arcade/build.py
 cd games-arcade/dist && npx vercel deploy --prod --yes
+cd .. && git add -A && git commit -m "Новые игры" && git push
 ```
+
+Код лежит в https://github.com/Baktybekovich1/djal-ai-L1 (в репозитории только аркада —
+папки учеников с полными именами туда не выкладываются).
 
 На сайте показываются только имена учеников, без фамилий (`PUBLIC_FIRST_NAME_ONLY` в `build.py`).
 
