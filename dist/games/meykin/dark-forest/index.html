@@ -1,0 +1,47 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DARK FOREST</title>
+  <link rel="stylesheet" href="style.css">
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+      }
+    }
+  </script>
+</head>
+<body>
+
+  <div id="hud">
+    <div class="hud-title">DARK FOREST</div>
+    <div id="keys">Ключи: 0 / 3</div>
+    <div id="message">Найди три ключа и выберись из леса</div>
+    <div id="crosshair">+</div>
+    <div id="controls">WASD — движение | SHIFT — бег | F — фонарик | ESC — пауза</div>
+  </div>
+
+  <div id="screen" class="overlay">
+    <div class="menu">
+      <h1>DARK FOREST</h1>
+      <p id="menuText">Ты заблудился в тёмном лесу.<br>Найди три ключа и найди выход.</p>
+      <button id="start">НАЧАТЬ ИГРУ</button>
+      <p class="small">WASD — движение · Мышь — обзор</p>
+    </div>
+  </div>
+
+  <div id="endScreen" class="overlay hidden">
+    <div class="menu">
+      <h1 id="endTitle">ИГРА ОКОНЧЕНА</h1>
+      <p id="endText">Попробуй ещё раз.</p>
+      <button id="restart">ИГРАТЬ СНОВА</button>
+    </div>
+  </div>
+
+  <script type="module" src="game.js"></script>
+</body>
+</html>

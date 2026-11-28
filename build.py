@@ -65,7 +65,9 @@ def fix_case(game_dir, warnings, label):
             target = (page.parent / ref).resolve()
             if target.exists():
                 continue
-            twin = names.get(Path(ref).name.lower())
+            # ищем файл с тем же именем в другом регистре — сначала в той же папке
+            same_dir = {p.name.lower(): p for p in target.parent.glob("*") if p.is_file()} if target.parent.is_dir() else {}
+            twin = same_dir.get(target.name.lower()) or names.get(Path(ref).name.lower())
             if twin and twin.exists():
                 shutil.copy2(twin, target)
                 warnings.append(f"{label}: «{ref}» есть только как «{twin.name}» — добавил копию с правильным регистром")
@@ -79,6 +81,11 @@ def collect():
     for folder in sorted(p for p in STUDENTS.iterdir() if p.is_dir()):
         src = folder / TASK
         pages = sorted(src.glob("*.html"), key=lambda p: (p.name.lower() != "index.html", p.name.lower())) if src.is_dir() else []
+        pages += sorted(src.glob("*/index.html")) if src.is_dir() else []  # отдельные игры в подпапках
+        skipped = [p for p in pages if not re.search(r"<body|<html", p.read_text(encoding="utf-8", errors="ignore"), re.I)]
+        for p in skipped:
+            warnings.append(f"{folder.name}: {p.relative_to(src).as_posix()} — неполная страница (нет <html>/<body>), в аркаду не добавлена")
+        pages = [p for p in pages if p not in skipped]
         if not pages:
             continue
         who = student_name(folder)
@@ -89,14 +96,19 @@ def collect():
             base += "-2"
         dest = DIST / "games" / base
         dest.mkdir(parents=True)
-        for f in src.iterdir():
+        for f in src.rglob("*"):
             if f.is_file() and f.suffix.lower() in ASSET_EXT:
-                shutil.copy2(f, dest / f.name)
+                (dest / f.relative_to(src)).parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(f, dest / f.relative_to(src))
+        for p in skipped:  # неполные игры в подпапках не выкладываем
+            if p.parent != src:
+                shutil.rmtree(dest / p.parent.relative_to(src), ignore_errors=True)
         fix_case(dest, warnings, who)
         for i, page in enumerate(pages):
-            entry = page.name if page.name.lower() == "index.html" else page.name
+            entry = page.relative_to(src).as_posix()
+            key = page.parent.name if page.name.lower() == "index.html" and page.parent != src else page.stem
             games.append({
-                "id": base if i == 0 else f"{base}-{slugify(page.stem)}",
+                "id": base if i == 0 else f"{base}-{slugify(key)}",
                 "student": who,
                 "title": title_of(page),
                 "url": f"games/{base}/{entry}",
